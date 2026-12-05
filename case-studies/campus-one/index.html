@@ -1,124 +1,95 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Campus One 校園跨端系統：Mobile、Web 與 Backend 架構、角色權限、失效處理與測試紀錄。">
-<link rel="canonical" href="https://miiduoa.github.io/case-studies/campus-one/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="Campus One — 校園跨端系統案例">
-<meta property="og:description" content="從實際行動端畫面到資料流、角色授權與 CI，檢視一個校園產品原型的設計和驗證。">
-<meta property="og:url" content="https://miiduoa.github.io/case-studies/campus-one/">
-<meta property="og:image" content="https://raw.githubusercontent.com/Miiduoa/graduation/main/apps/mobile/ai_first_tabs.png">
-<meta property="og:image:alt" content="Campus One 行動端介面">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Campus One — 校園跨端系統案例｜顧晉瑋</title>
-<style>
-:root{color-scheme:light;--ink:#252628;--muted:#62656a;--line:#e3e4e6;--link:#285e92}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC",sans-serif}.shell{max-width:1080px;margin:auto;padding:0 32px}a{color:var(--link);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--link);outline-offset:5px}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px;font-size:14px}nav a{text-decoration:none}.brand{font-weight:600;color:var(--ink)}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;padding:36px 0}.eyebrow{color:var(--muted);font-size:13px}h1{font-size:36px;line-height:1.25;letter-spacing:-.02em;margin:10px 0 16px}.lead{color:var(--muted);margin:0}.cta{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:22px;font-size:14px}.phone-stack{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.shot{margin:0;min-width:0}.shot img{width:100%;display:block;border:1px solid var(--line)}.caption{font-size:12px;color:var(--muted);margin-top:8px}section{padding:32px 0;border-top:1px solid var(--line)}.section-head{margin-bottom:22px}h2{font-size:23px;font-weight:600;line-height:1.4;margin:0}h3{font-size:17px;font-weight:600}.problem-grid,.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:14px}.system{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:stretch}.layer{background:#f6f7f8;padding:18px}.layer strong{display:block}.layer span{display:block;color:var(--muted);font-size:14px;margin-top:8px}.arrow{align-self:center;color:var(--muted);font-size:20px}.role-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.role{border-top:1px solid var(--line);padding:14px 0}.role strong{display:block}.role span{font-size:13px;color:var(--muted)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}.step{padding:12px 0;border-top:1px solid var(--line)}.step b{display:block;font-size:14px}.step span{display:block;color:var(--muted);font-size:13px;margin-top:6px}.proof strong{font-size:16px;display:block}.proof span{display:block;color:var(--muted);font-size:14px;margin-top:5px}.boundary{display:grid;grid-template-columns:1fr 1fr;gap:28px}.boundary h3{margin:0 0 10px}.boundary ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}.review .path div{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.footer{padding:24px 0 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
-@media(max-width:740px){.shell{padding:0 22px}.hero{grid-template-columns:1fr;gap:24px}.phone-stack{max-width:360px}.problem-grid,.proof-grid{grid-template-columns:1fr;gap:22px}.system{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.role-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}.footer{flex-wrap:wrap}h1{font-size:30px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="nuni 是靜宜大學資管系的四人畢業專題。顧晉瑋參與開發與儲存庫維護，這裡整理課業助理、帳號權限、跨端資料與介面實作。">
+  <link rel="canonical" href="https://miiduoa.github.io/case-studies/campus-one/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="nuni — 校園助理開發紀錄">
+  <meta property="og:description" content="四人畢業專題。從課表、課業與校園服務，整理助理如何讀取來源、確認操作並核對結果。">
+  <meta property="og:url" content="https://miiduoa.github.io/case-studies/campus-one/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Miiduoa/graduation/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/desktop-connect-dark.png">
+  <meta property="og:image:alt" content="nuni 桌面版交流頁，使用示範資料">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/case-studies/editorial.css">
+  <title>nuni — 校園助理開發紀錄｜顧晉瑋</title>
+  <style>
+    .hero{padding-top:48px}.hero h1{font-size:52px;margin-top:10px}.hero .detail{max-width:760px}.feature-row{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:start}.feature-row .figure{margin:0}.feature-row .body p:last-child{margin-bottom:0}.team{max-width:760px;margin:22px 0 0;font-size:14px;color:var(--muted)}.sources{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:14px}.sources a{min-height:44px;display:inline-flex;align-items:center}main:focus{outline:none}
+    @media(max-width:600px){.hero{padding-top:30px}.hero h1{font-size:42px}.feature-row{grid-template-columns:1fr;gap:28px}.feature-row .figure{width:min(100%,260px);margin-inline:auto}.team{font-size:13px}}
+  </style>
 </head>
-<body><div class="shell">
-<nav><a class="brand" href="/">顧晉瑋</a><a class="back" href="/">← 回作品集</a></nav>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="wrap">
+  <nav aria-label="頁面導覽"><a class="brand" href="/">顧晉瑋 / Miiduoa</a><a href="/">← 回作品集</a></nav>
+  <main id="main" tabindex="-1">
+    <header class="hero">
+      <div class="meta">靜宜大學資訊管理學系 · 四人畢業專題</div>
+      <h1>nuni</h1>
+      <p class="statement">整合課表、課業與校園服務的助理。</p>
+      <p class="detail">我參與這份專題的開發，並持續維護儲存庫。專案原名 Campus One，目前以 nuni 的名稱開發 Web 與手機 App；最近著重課業資料同步、學校連線與助理的操作流程。</p>
+      <div class="links"><a href="https://github.com/Miiduoa/graduation">查看程式</a><a href="https://github.com/Miiduoa/graduation/blob/main/docs/ARCHITECTURE_OVERVIEW.md">架構說明</a><a href="https://github.com/Miiduoa/graduation/actions">測試執行紀錄</a></div>
+      <p class="team">專題成員：楊世堅、周攸晨、顧晉瑋、吳容陞。</p>
+    </header>
 
-<header class="hero">
-  <div>
-    <div class="eyebrow">校園應用 · 專題開發</div>
-    <h1>Campus One</h1>
-    <p class="lead">整合課表、訊息、地圖與校園服務的跨端應用。這頁整理行動端、Web、後端的程式結構，以及角色權限和測試方式。部署與外部服務串接的狀態以程式庫紀錄為準。</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/Miiduoa/graduation">程式碼</a>
-      <a class="btn" href="https://github.com/Miiduoa/graduation/blob/main/docs/REVIEW_IN_2_MINUTES.md">程式導讀</a>
-    </div>
-  </div>
-  <div class="phone-stack">
-    <figure class="shot"><img src="https://raw.githubusercontent.com/Miiduoa/graduation/main/apps/mobile/ai_first_tabs.png" alt="Campus One mobile tabs"><figcaption class="caption">程式庫中的行動端開發畫面</figcaption></figure>
-    <figure class="shot"><img src="https://raw.githubusercontent.com/Miiduoa/graduation/main/apps/mobile/ai_overlay_optional.png" alt="Campus One optional AI overlay"><figcaption class="caption">可選的 AI 輔助介面</figcaption></figure>
-  </div>
-</header>
+    <figure class="figure">
+      <a href="https://raw.githubusercontent.com/Miiduoa/graduation/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/desktop-connect-dark.png"><img src="https://raw.githubusercontent.com/Miiduoa/graduation/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/desktop-connect-dark.png" alt="nuni 桌面版交流頁，依話題、聊天、公告與通知分組" width="1440" height="900" fetchpriority="high"></a>
+      <figcaption>2026-12-04 的 Web 元件展示，使用示範帳號與資料。圖片可點開查看原尺寸。</figcaption>
+    </figure>
 
-<section>
-  <div class="section-head"><h2>使用情境</h2></div>
-  <div class="problem-grid">
-    <article class="card"><h3>上下文分散</h3><p>課表、公告、LMS、群組訊息與校園服務各自存在，使用者要自己拼出今天的優先順序。</p></article>
-    <article class="card"><h3>角色不同</h3><p>學生、教師、職員與管理者不能只換首頁文案；入口、資料可見範圍與可執行動作都不同。</p></article>
-    <article class="card"><h3>服務會失效</h3><p>外部 LMS、交通、校務或 AI provider 不保證永遠可用，產品需要處理服務暫時不可用的情況。</p></article>
-  </div>
-</section>
+    <section aria-labelledby="coursework-title">
+      <h2 id="coursework-title">從作業接到準備行程</h2>
+      <div class="body">
+        <p>課表、作業與個人行程分散在不同頁面，安排一份作業的準備時間往往要來回核對。nuni 把這段操作接起來：先讀取來源，再提供可執行的下一步。</p>
+        <ol>
+          <li>取得目前帳號能讀取的作業、期限與本人紀錄，再比對課表和個人行程。</li>
+          <li>提供準備時段，讓使用者調整時間，並在寫入前查看完整預覽。</li>
+          <li>確認後保存行程，重新讀到相符的紀錄才顯示成功。連線逾時時，保留原操作供後續核對。</li>
+        </ol>
+        <p>這段流程已放進手機助理的實作。手機行程目前存於帳號與校園所屬的裝置資料；安排準備時間，不會改變原作業的繳交狀態。</p>
+        <p><a href="https://github.com/Miiduoa/graduation/blob/main/docs/assistant/2026-11-08-coursework-free-time-execution.md">準備時間流程</a> · <a href="https://github.com/Miiduoa/graduation/blob/main/apps/mobile/src/services/assistantCalendarExecution.ts">行程執行程式</a></p>
+      </div>
+    </section>
 
-<section>
-  <div class="section-head"><h2>程式結構</h2></div>
-  <div class="system">
-    <div class="layer"><strong>Mobile</strong><span>Expo / React Native<br>Today、角色入口、校園、收件匣、我的</span></div>
-    <div class="arrow">→</div>
-    <div class="layer"><strong>Shared contracts</strong><span>共用型別、角色規則、學校設定與資料契約，減少 Mobile / Web 各自漂移。</span></div>
-    <div class="arrow">→</div>
-    <div class="layer"><strong>Backend</strong><span>Firebase Functions、Firestore / Storage rules、敏感操作與外部服務整合。</span></div>
-  </div>
-</section>
+    <section aria-labelledby="interface-title">
+      <h2 id="interface-title">整理入口與操作</h2>
+      <div class="feature-row">
+        <div class="body">
+          <p>生活服務頁依交通、餐飲與住宿分組，讓使用者先找到事情，再進入對應服務。十二月這次整理縮短了重複的說明文字，保留會影響操作的狀態，例如服務是否開放、資料存在哪裡。</p>
+          <p>桌面與行動版共用服務目錄，版面依螢幕寬度調整。深色與淺色畫面都以實際元件呈現，這裡的截圖使用合成資料。</p>
+          <p><a href="https://github.com/Miiduoa/graduation/blob/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/verification.json">這次介面修改的驗證紀錄</a></p>
+        </div>
+        <figure class="figure">
+          <a href="https://raw.githubusercontent.com/Miiduoa/graduation/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/mobile-life-light.png"><img src="https://raw.githubusercontent.com/Miiduoa/graduation/282207b12f0b99caddc0ccbfa64c9b4b931f4c44/docs/ux/evidence/interface-density-20261204/mobile-life-light.png" alt="nuni 行動版 Web 生活頁，列出交通、餐飲與住宿服務" width="390" height="844" loading="lazy"></a>
+          <figcaption>行動版 Web · 2026-12-04</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<section>
-  <div class="section-head"><h2>角色與權限</h2></div>
-  <div class="role-grid">
-    <div class="role"><strong>Student</strong><span>課程 / 作業 / 學習行動</span></div>
-    <div class="role"><strong>Teacher</strong><span>教學 / 點名 / 評量</span></div>
-    <div class="role"><strong>Staff</strong><span>校園服務與工單</span></div>
-    <div class="role"><strong>Dept. Head</strong><span>審核與部門資料</span></div>
-    <div class="role"><strong>Admin</strong><span>全校設定與管理</span></div>
-  </div>
-  <div class="flow">
-    <div class="step"><b>Tab</b><span>先限制主要入口</span></div>
-    <div class="step"><b>Route guard</b><span>避免 deep link 越權</span></div>
-    <div class="step"><b>UI permission</b><span>隱藏不該執行的操作</span></div>
-    <div class="step"><b>Backend authz</b><span>敏感操作不信任 client</span></div>
-    <div class="step"><b>Rules</b><span>Firestore / Storage 最後防線</span></div>
-  </div>
-</section>
+    <section aria-labelledby="structure-title">
+      <h2 id="structure-title">程式與資料的分工</h2>
+      <div class="body">
+        <p>網站使用 Next.js 與 TypeScript，手機 App 使用 Expo／React Native。兩端共用課業型別、服務目錄、匯入規則與操作結果的格式，減少同一份資料在不同介面出現不同解讀。</p>
+        <p>課程與平台帳號由 nuni API 處理；既有校園帳號和部分服務另走 Firebase。Web 的平台請求先經同源 API 層，手機則使用自己的傳輸與安全儲存。切換帳號或學校時，仍需重新核對私人資料的範圍。</p>
+        <p>助理沿用這些資料權限與操作能力。選擇一所學校、登入平台、取得某門課的教師身分，是不同的授權來源。</p>
+        <div class="sources"><a href="https://github.com/Miiduoa/graduation/tree/main/apps/web">Web</a><a href="https://github.com/Miiduoa/graduation/tree/main/apps/mobile">手機 App</a><a href="https://github.com/Miiduoa/graduation/tree/main/packages/shared">共用程式</a><a href="https://github.com/Miiduoa/graduation/blob/main/docs/ACCOUNT_AND_SCHOOL_ACCESS.md">帳號與校園存取</a></div>
+      </div>
+    </section>
 
-<section>
-  <div class="section-head"><h2>驗證方式</h2></div>
-  <div class="proof-grid">
-    <div class="card proof"><strong>Expo + Next.js</strong><span>Mobile / Web 兩個主要 client surface</span></div>
-    <div class="card proof"><strong>Firebase</strong><span>Functions + Firestore + Storage rules</span></div>
-    <div class="card proof"><strong>Shared TS</strong><span>共用 contract 與角色規則</span></div>
-    <div class="card proof"><strong>Mobile Jest</strong><span>回歸測試結果與可下載報告以每次 CI artifact 為準</span></div>
-    <div class="card proof"><strong>Web / Functions / Rules</strong><span>獨立測試邊界；每次實際測試數見 CI 紀錄</span></div>
-    <div class="card proof"><strong>CI gates</strong><span>lint、typecheck、security、build 與測試分開；數字與已知債務可追到 evidence page</span></div>
-  </div>
-</section>
-
-<section>
-  <div class="section-head"><h2>AI 輔助功能的範圍</h2></div>
-  <div class="boundary">
-    <div class="yes"><h3>預定用途</h3><ul><li>整理與摘要</li><li>依授權上下文提供建議</li><li>產生下一步候選動作</li><li>在低風險流程中協助導航與草稿</li></ul></div>
-    <div class="no"><h3>權限限制</h3><ul><li>直接讀所有使用者資料</li><li>跳過角色與資料權限</li><li>把高敏感 action 直接寫入</li><li>把模型回答當校務資料來源</li></ul></div>
-  </div>
-</section>
-
-<section>
-  <div class="section-head"><h2>程式導讀</h2></div>
-  <div class="review">
-    <div class="path">
-      <div>README：先理解產品與 monorepo 範圍</div>
-      <div>Architecture overview：先看 Mobile / Web / Backend / data boundary</div>
-      <div>ADR：確認 monorepo、權限與 AI 邊界為什麼這樣選</div>
-      <div>Mobile demo：確認實際 UI，不看概念稿</div>
-      <div>Testing evidence：確認測試數字、security gate 與尚未清掉的驗證債務</div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="section-head"><h2>目前狀態</h2></div>
-  <div class="boundary">
-    <div class="yes"><h3>目前可檢查</h3><ul><li>Mobile / Web / Backend monorepo</li><li>角色與導航邏輯</li><li>Firebase rules 與 backend boundary</li><li>測試、CI 與 E2E workflow</li><li>repo 內實際 Mobile 截圖</li></ul></div>
-    <div class="no"><h3>尚未由本頁確認</h3><ul><li>正式接管校務權威資料</li><li>所有外部服務已正式部署</li><li>所有願景功能都已完整落地</li><li>AI provider 在任何裝置都同樣可用</li><li>demo data 等於真實校園營運資料</li></ul></div>
-  </div>
-  <div class="cta" style="margin-top:26px"><a class="btn primary" href="https://github.com/Miiduoa/graduation">打開 Campus One repo</a><a class="btn" href="https://github.com/Miiduoa/graduation/blob/main/docs/ARCHITECTURE_OVERVIEW.md">Architecture</a><a class="btn" href="https://github.com/Miiduoa/graduation/blob/main/docs/adr/README.md">ADRs</a><a class="btn" href="https://github.com/Miiduoa/graduation/blob/main/docs/TESTING_EVIDENCE.md">Testing evidence</a></div>
-</section>
-
-<footer class="footer"><span>© 2026 顧晉瑋</span><span>Campus One · 程式與驗證紀錄見 GitHub</span></footer>
-</div></body></html>
+    <section aria-labelledby="status-title">
+      <h2 id="status-title">目前進度</h2>
+      <div class="body">
+        <p>nuni 仍在開發。校方資料與 TronClass 串接依學校和帳號授權提供，部分服務仍使用示範資料或保存在本裝置。儲存庫、正式網站與原生 App 的發布版本分開追蹤。</p>
+        <p>Web、手機與後端各有測試；介面展示、瀏覽器操作和原生裝置驗證也分開記錄。讀取專案時，可以從下方紀錄確認當時測過的版本與範圍。</p>
+        <div class="sources"><a href="https://github.com/Miiduoa/graduation/blob/main/docs/TESTING_EVIDENCE.md">測試與限制</a><a href="https://github.com/Miiduoa/graduation/blob/main/docs/PLATFORM_RELEASE.md">平台發布</a><a href="https://github.com/Miiduoa/graduation/pulls">開發中的修改</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="next"><a href="/">← 回作品集</a><a href="/case-studies/contractscope/">下一個專案：Contractscope →</a></div>
+  <footer><span>更新於 2026-12-05</span><a href="https://github.com/Miiduoa/graduation/tree/282207b12f0b99caddc0ccbfa64c9b4b931f4c44">本頁參考版本</a><span>顧晉瑋 / Miiduoa</span></footer>
+</div>
+</body>
+</html>
